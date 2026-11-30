@@ -31,3 +31,13 @@ Milestones execute in order. A later milestone starts only after the previous ga
 ### M1 / G1 passed
 
 24 fixed vectors (8 of each arity, including zero and p-1) match Noir execution, bb.js TypeScript, and Solidity. `HashParityTest.test24NoirVectors` passed (627,023 gas for the entire vector batch). Vectors are checked in at circuits/hash_parity/vectors.json.
+
+## M2 — join-split circuit
+
+- Include private eligibility leaf indices for each input and output. Merkle authentication needs direction bits, omitted from the spec's private input list; indices supply them without adding any public input.
+- A circuit cannot observe chain nullifier storage. The circuit's double-spend test rejects duplicate inputs within a join-split; M3 tests replay across transactions against the onchain spent set.
+- Zero-value input/output eligibility checks are skipped exactly as specified; nullifiers and output commitments remain constrained for dummies.
+
+### M2 passed
+
+`nargo test`: 9/9 passed (valid shield/transfer/unshield, duplicate spend, wrong nullifier, Carol, frozen sender, inflation, wrong root). `nargo info`: 1,508 ACIR opcodes. `bb gates --scheme ultra_honk`: 30,226 gates (before proving-system padding). Public inputs remain exactly the eight specified fields in the specified order.
