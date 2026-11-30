@@ -54,3 +54,17 @@ Milestones execute in order. A later milestone starts only after the previous ga
 ### M3 passed
 
 Forge: 12 tests pass, including 64-run public-data fuzz cases, two 512-call invariants, and real shield -> transfer -> unshield. Standard-limit Anvil deployment succeeded. Real proof generation warm times: shield 5.05s, transfer 2.98s, unshield 3.02s (Node, two WASM threads). Transaction gas is measured in M4 rather than inferred from aggregate Forge test gas.
+
+## M4 — SDK and relayer
+
+- Use deterministic demo seed `shielded-dusd-demo-v1` for spending/viewing keys and Anvil's standard test mnemonic for public wallets. Derive only in client memory. Public deployment metadata contains addresses and public keys, never spending/viewing secrets.
+- Versioned ciphertext envelope: version byte 1, ephemeral X25519 public key (32B), random XChaCha nonce (24B), AEAD ciphertext with 512-byte space-padded JSON plaintext and 16-byte tag. Constant 585-byte ciphertexts hide JSON/memo length. Bind ephemeral key as associated data; derive encryption key with SHA-256(shared secret || ephemeral public || recipient viewing public). All components are fixed width. Sender encrypts independently to recipient and auditor.
+- Memo defaults to a <=64-byte `sender>recipient:action` label so auditor can explain parties, including change and withdrawals. Encryption correctness and memo honesty remain the explicit honest-sender gap.
+- Tree scanning reconstructs from all chain events, checks commitment hashes after trial decryption, and computes owned-note nullifiers to mark spends. No private-note storage service.
+- Note selection minimizes input count, then covering value; if no pair covers, merge two smallest notes and rescan until a pair covers. Consolidated output remains constrained to u64.
+- Relayer uses Node HTTP instead of an additional web framework, serializes submissions/reset, enforces 16,224-byte proof size, eight canonical public fields, bounded ciphertext/body sizes, zero fees, nonpositive external amount, and simulation before broadcast. It has no request-body logs or persistent request storage.
+- Reset snapshots are single-use in Anvil, so immediately replace the snapshot after each successful revert. DEMO_MODE must explicitly be true for reset.
+
+### M4 passed
+
+`node --import tsx tests/integration.ts` passed after padding: complete guided scenario against Anvil through relayer, direct circuit rejection for ineligible recipient/current frozen root, onchain stale-root rejection, auditor decryptions, conservation, two automatic merges, and repeated reset. `tests/crypto.ts` and TypeScript compilation passed. Measured transaction metrics are in tests/metrics.json; around 4.9–5.0M gas per transact (exact values vary with calldata). End-to-end Node actions include proving, simulation, token approval where needed, and receipt polling (~8s warm).
