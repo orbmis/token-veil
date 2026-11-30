@@ -6,3 +6,6 @@ contracts/cache/
 .DS_Store
 
 cache/
+app/public/*.json
+app/public/*.wasm
+app/dist/

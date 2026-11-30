@@ -68,3 +68,15 @@ Forge: 12 tests pass, including 64-run public-data fuzz cases, two 512-call inva
 ### M4 passed
 
 `node --import tsx tests/integration.ts` passed after padding: complete guided scenario against Anvil through relayer, direct circuit rejection for ineligible recipient/current frozen root, onchain stale-root rejection, auditor decryptions, conservation, two automatic merges, and repeated reset. `tests/crypto.ts` and TypeScript compilation passed. Measured transaction metrics are in tests/metrics.json; around 4.9–5.0M gas per transact (exact values vary with calldata). End-to-end Node actions include proving, simulation, token approval where needed, and receipt polling (~8s warm).
+
+## M5 — app
+
+- Brand the local demo “Veil / dUSD”: neutral financial workspace with a teal accent, locally bundled Inter, light/dark themes, React 19 + Vite 6 + Tailwind 3, shadcn-style MIT Button built on Radix Slot, and TanStack Query for event-derived state.
+- Execute the full transaction SDK inside a module Web Worker; progress messages expose stage/timing only. Enforce cross-origin isolation in the worker and configure COOP/COEP in Vite and production nginx.
+- Explicitly initialize pinned Noir ACVM/ABI WASM from same-origin public assets. Vite dependency prebundling otherwise resolves their relative WASM URLs to an HTML fallback; no dependency source edits are needed.
+- Desktop navigation remains available on tablets, with scrollable tables and a collapsible guided drawer. Guided actions switch persona and validate expected failures; public explorer rows obtain chain calldata only. Auditor overlay is explicitly marked as separately decrypted information.
+- Public recipients can be any eligible address; pasted shielded addresses must match a currently enrolled key in this demo's issuer tree. Full arbitrary investor onboarding is beyond the fixed-persona POC.
+
+### M5 passed
+
+Manual browser walkthrough completed all seven guided steps with real Web Worker proofs. Browser log: `crossOriginIsolated === true`. Observed warm worker proof stages: ~1.8–3.0s; full confirmation ~6.8–8.2s. Verified explorer hides the private amount and parties, reveal shows `Alice -> Bob / $400`, auditor decrypts all six note copies, minting, CSV download, dark mode, and reset back to Alice $10,000 public / $0 private. No browser console warnings/errors. TypeScript compilation passes. Production header configuration is checked in; container validation follows M7.

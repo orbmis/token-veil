@@ -1,0 +1,3 @@
+import {defineConfig} from 'vite';
+import react from '@vitejs/plugin-react';
+export default defineConfig({plugins:[react()],server:{port:5173,strictPort:true,headers:{'Cross-Origin-Opener-Policy':'same-origin','Cross-Origin-Embedder-Policy':'require-corp'},proxy:{'/rpc':{target:process.env.RPC_URL??'http://127.0.0.1:8545',rewrite:p=>p.replace(/^\/rpc/,'')},'/api':{target:process.env.RELAYER_URL??'http://127.0.0.1:3001',rewrite:p=>p.replace(/^\/api/,'')}}},preview:{port:5173,headers:{'Cross-Origin-Opener-Policy':'same-origin','Cross-Origin-Embedder-Policy':'require-corp'}},optimizeDeps:{exclude:['@aztec/bb.js']},worker:{format:'es'},build:{target:'es2022',chunkSizeWarningLimit:2000}});
