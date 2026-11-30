@@ -130,3 +130,7 @@ All 9 circuit tests passed under Noir beta.18. This compiler requires shift oper
 ### M3 revalidation passed
 
 All 13 Forge tests passed: real shield/transfer/unshield, 64-run fuzz cases, two 512-call invariants, frozen/stale roots, replay, ineligible withdrawals and rebinding both external data and its public hash. Real join-split proofs are **8,640 bytes** (270 fields), warm Node proving + local verification 3.27–3.61s. Generated verifier runtime is **23,724 bytes**; pool 16,379 bytes, under standard EIP-170 limits. New verifier uses generated `ZKTranscriptLib`: deploy libraries from compiler link references and link bytecode by declared offsets; do not edit generated Solidity. Fresh standard-limit Anvil deployment succeeded with linked library metadata recorded publicly. Proceed to M4 only after this gate.
+
+### M4 revalidation passed
+
+The complete fresh-Anvil SDK/relayer scenario passed with 8,640-byte proofs: guided transfers, circuit rejection for Carol/frozen root, onchain stale-root rejection, auditor copies, eligible third-party withdrawal memo, conservation, two automatic merges and repeated reset. Crypto tests and TypeScript pass. Deployer now reads checked-in **public-only** persona constants, verified against client-derived identities; it does not derive spending/viewing secrets even transiently. Only issuer/relayer demo EVM signing keys are used by their respective services. Proceed to M5 only after this gate.

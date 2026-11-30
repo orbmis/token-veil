@@ -1,12 +1,11 @@
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
-import {createPublicClient,createWalletClient,http,keccak256,stringToHex} from 'viem';
+import {createPublicClient,createWalletClient,http} from 'viem';
 import {mnemonicToAccount} from 'viem/accounts';
 import {foundry} from 'viem/chains';
-import {initHash,pk,Tree,FIELD} from '../../scripts/m3-crypto.mjs';
+import {initHash,Tree} from '../../scripts/m3-crypto.mjs';
 await initHash();
 const mnemonic='test test test test test test test test test test test junk';
-const names=['Issuer','Alice','Bob','Carol','Auditor','Relayer'];
-const personas=names.map((name,i)=>({name,address:mnemonicToAccount(mnemonic,{addressIndex:i}).address,pk:String(pk(BigInt(keccak256(stringToHex(`shielded-dusd-demo-v1:${name}:spend`)))%FIELD))}));
+const personas=JSON.parse(readFileSync(new URL('../../packages/sdk/demo-public.json',import.meta.url),'utf8'));
 const tree=new Tree(10,5,0n);personas.slice(0,4).forEach((p,i)=>tree.insert(i===3?0n:BigInt(p.pk)));
 const transport=http(process.env.RPC_URL??'http://127.0.0.1:8545');
 const client=createPublicClient({chain:foundry,transport});

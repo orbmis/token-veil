@@ -10,7 +10,7 @@ const wallet=createWalletClient({chain:foundry,transport,account});
 let snapshot=deployment.snapshot,busy=false;
 const FIELD=21888242871839275222246405745257275088548364400416034343698204186575808495617n;
 function validate(body:any){
- if(!isHex(body.proof)||body.proof.length!==2+16224*2)throw Error('Invalid proof size.');
+ if(!isHex(body.proof)||body.proof.length!==2+8640*2)throw Error('Invalid proof size.');
  if(!Array.isArray(body.publicInputs)||body.publicInputs.length!==8)throw Error('Eight public inputs are required.');
  const publicInputs=body.publicInputs.map((x:any)=>{if(typeof x!=='string'||!(/^(0x[0-9a-fA-F]+|[0-9]+)$/).test(x))throw Error('Invalid public input.');const n=BigInt(x);if(n<0n||n>=FIELD)throw Error('Invalid field.');return n;});
  const ext=body.ext;if(!ext||!isAddress(ext.recipient)||!isAddress(ext.relayer)||ext.relayer.toLowerCase()!==account.address.toLowerCase())throw Error('Invalid relayer or recipient.');

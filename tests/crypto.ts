@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {initHash,personas,newNote,encrypt,decrypt,decodeAddress,selectNotes} from '../packages/sdk/src/index';
 await initHash();const people=personas(),alice=people[1],bob=people[2],auditor=people[4];
 assert.equal(decodeAddress(alice.shieldedAddress).pk,alice.pk);
+const publicPeople=JSON.parse(readFileSync('packages/sdk/demo-public.json','utf8'));
+for(const p of people){const published=publicPeople.find(q=>q.name===p.name);assert.equal(published.pk,String(p.pk));assert.equal(published.address,p.address);}
 const small=newNote(1n,bob.pk,'Alice>Bob:transfer'),large=newNote(2n**64n-1n,bob.pk,'x'.repeat(64));
 const encrypted=encrypt(small,bob.viewPublic),copy=encrypt(small,auditor.viewPublic);
 assert.equal(encrypted.length,encrypt(large,bob.viewPublic).length);
