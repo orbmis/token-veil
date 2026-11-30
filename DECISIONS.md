@@ -158,3 +158,7 @@ Final review reproduced a valid witness that assigned a nonzero output to pk=0 u
 ### M2 compliance revalidation passed
 
 10/10 Noir cases pass, including the new empty-leaf rejection. Current circuit: **1,520 ACIR opcodes, 29,052 gates, subgroup 32,768**. No public inputs, note formats or tree hashes changed. Regenerate the verifier and revalidate downstream gates in order.
+
+### M3 compliance revalidation passed
+
+Regenerated the unedited 2.1.11 verifier for the strengthened circuit. All 13 Forge tests pass with fresh real 8,640-byte proofs, and fresh standard-limit Anvil deployment succeeds. The public ABI, note format and hash vectors remain unchanged. Proceed to M4.
