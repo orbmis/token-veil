@@ -9,3 +9,6 @@ cache/
 app/public/*.json
 app/public/*.wasm
 app/dist/
+playwright-report/
+test-results/
+tests/artifacts/

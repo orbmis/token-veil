@@ -1,0 +1,37 @@
+import {test,expect} from '@playwright/test';
+import {readFileSync} from 'node:fs';
+const deployment=JSON.parse(readFileSync('deployments/31337.json','utf8'));
+test('all seven guided steps, private explorer, auditor export, reset, and issuer controls',async({page})=>{
+ const errors:string[]=[],consoleLines:string[]=[],relayBodies:any[]=[];
+ page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{consoleLines.push(m.text());if(m.type()==='error')errors.push(m.text());});
+ page.on('request',r=>{if(r.url().endsWith('/api/relay'))relayBodies.push(JSON.parse(r.postData()!));});
+ await page.goto('/');await expect(page.getByRole('button',{name:'Start guided demo'})).toBeVisible();
+ expect(await page.evaluate(()=>crossOriginIsolated)).toBe(true);
+ await page.getByRole('button',{name:'Reset demo',exact:true}).click();
+ await expect(page.getByTestId('public-balance')).toHaveText('$10,000.00 dUSD');
+ await page.getByRole('button',{name:'Veil overview'}).click();await page.getByRole('button',{name:'Start guided demo'}).click();
+ let step=0;const run=async()=>{console.log(`Guided step ${++step}`);await page.getByTestId('guide-run').click();await expect(page.getByTestId('guide-continue').or(page.locator('.toast.error'))).toBeVisible({timeout:90000});if(await page.locator('.toast.error').isVisible())throw Error(await page.locator('.toast.error').innerText());};
+ const next=()=>page.getByTestId('guide-continue').click();
+ await run();await expect(page.getByTestId('private-balance')).toHaveText('$1,000.00 dUSD');await next();
+ await run();
+ const privateRow=page.getByTestId('private-transfer-row');await expect(privateRow).toContainText('Hidden');await expect(privateRow).toContainText('Relayer');
+ await expect(privateRow).not.toContainText('Alice');await expect(privateRow).not.toContainText('Bob');await expect(privateRow).not.toContainText('$400.00');
+ for(const name of ['Alice','Bob'])await expect(privateRow).not.toContainText(deployment.personas.find(p=>p.name===name).address);
+ await page.getByRole('checkbox',{name:'Reveal private truth'}).check();await expect(privateRow).toContainText('Alice → Bob · $400.00 dUSD');
+ await page.getByRole('checkbox',{name:'Reveal private truth'}).uncheck();await expect(privateRow).not.toContainText('Alice');await next();
+ await run();await expect(page.getByText('Blocked as expected: Carol is not eligible.',{exact:true})).toBeVisible();await next();
+ await run();await expect(page.getByText('Bob’s send was blocked. He is now unfrozen.',{exact:true})).toBeVisible();await next();
+ await run();await expect(page.getByTestId('auditor-truth').filter({hasText:'Alice → Bob · $400.00 dUSD'})).toBeVisible();
+ const downloaded=page.waitForEvent('download');await page.getByRole('button',{name:'Export CSV'}).click();const file=await downloaded;expect(file.suggestedFilename()).toBe('veil-auditor-history.csv');const stream=await file.createReadStream(),chunks=[];for await(const c of stream!)chunks.push(c);expect(Buffer.concat(chunks).toString()).toContain('Alice → Bob · $400.00 dUSD');
+ await next();await run();await expect(page.getByTestId('public-balance')).toHaveText('$2,650.00 dUSD');await expect(page.getByTestId('private-balance')).toHaveText('$250.00 dUSD');await next();
+ await expect(page.getByText('Guided demo complete',{exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'Close guided demo'}).click();
+ await page.getByRole('button',{name:'Use dark mode'}).click();await expect(page.locator('html')).toHaveClass('dark');await page.getByRole('button',{name:'Use light mode'}).click();
+ await page.getByLabel('Active persona').selectOption('Issuer');await page.getByLabel('Amount (dUSD)',{exact:true}).fill('25');await page.getByRole('button',{name:'Mint dUSD',exact:true}).click();await expect(page.getByText('Demo dUSD minted.',{exact:true})).toBeVisible();
+ await page.getByRole('row').filter({hasText:'Carol'}).getByRole('button',{name:'Add',exact:true}).click();await expect(page.getByRole('row').filter({hasText:'Carol'})).toContainText('Eligible');
+ await page.getByRole('button',{name:'Reset demo',exact:true}).click();await expect(page.getByTestId('private-balance')).toHaveText('$0.00 dUSD');await expect(page.getByTestId('public-balance')).toHaveText('$10,000.00 dUSD');
+ await page.setViewportSize({width:820,height:1180});await expect(page.getByTestId('private-balance')).toBeVisible();
+ await page.screenshot({path:'tests/artifacts/wallet-tablet.png',fullPage:true});
+ expect(relayBodies.length).toBe(2);for(const body of relayBodies){expect(body.proof.length).toBe(32450);expect(body.publicInputs).toHaveLength(8);const text=JSON.stringify(body);expect(text).not.toContain('blinding');expect(text).not.toContain('viewSecret');expect(text).not.toContain('Alice>');expect(text).not.toContain('Bob>');}
+ expect(consoleLines).toContain('crossOriginIsolated === true');expect(errors).toEqual([]);
+});

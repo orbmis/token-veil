@@ -80,3 +80,14 @@ Forge: 12 tests pass, including 64-run public-data fuzz cases, two 512-call inva
 ### M5 passed
 
 Manual browser walkthrough completed all seven guided steps with real Web Worker proofs. Browser log: `crossOriginIsolated === true`. Observed warm worker proof stages: ~1.8–3.0s; full confirmation ~6.8–8.2s. Verified explorer hides the private amount and parties, reveal shows `Alice -> Bob / $400`, auditor decrypts all six note copies, minting, CSV download, dark mode, and reset back to Alice $10,000 public / $0 private. No browser console warnings/errors. TypeScript compilation passes. Production header configuration is checked in; container validation follows M7.
+
+## M6 — polish and E2E
+
+- Use Playwright 1.56.1 / bundled Chromium for repeatable headless UI verification. Tests assert the public transfer row contains neither amount nor persona identity, auditor reveal restores both, relay payloads contain no plaintext notes, CSV contains decrypted history, mint/Add work, and reset restores balances.
+- Fixed custom switch hit testing after headless automation exposed a decorative span intercepting checkbox clicks. No forced click workaround.
+- Recap is a comparison table. Fixed admin action timers so they do not retain prior proof timings.
+- Lighthouse is an external audit CLI (12.8.2), invoked from /tmp, not bundled or entered in the project dependency lockfile. System browsers, Docker/OS tooling and external auditors are not redistributed project libraries.
+
+### M6 passed
+
+Fresh headless Playwright run: 1/1 passed in 30.8s, all guided steps 1–6 plus step-7 recap, zero page/console errors, issuer mint/Add, auditor CSV, light/dark modes, tablet viewport, and reset. Lighthouse accessibility: 100 (required >=90), compact evidence at tests/accessibility.json; complete report and tablet screenshot are generated under tests/artifacts. TypeScript and production Vite build pass.
