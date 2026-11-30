@@ -8,10 +8,10 @@ struct Output {
     eligibility_index: u32, eligibility_path: [Field; 10],
 }
 fn root<let N: u32>(leaf: Field, index: u32, path: [Field; N], domain: Field) -> Field {
-    assert(index < (1 << (N as u8)));
+    assert(index < (1 << N));
     let mut node = leaf;
     for level in 0..N {
-        node = if ((index >> (level as u8)) & 1) == 0 {
+        node = if ((index >> level) & 1) == 0 {
             tagged(domain, [node, path[level]])
         } else { tagged(domain, [path[level], node]) };
     }

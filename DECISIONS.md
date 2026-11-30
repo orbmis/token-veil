@@ -122,3 +122,7 @@ Installed-toolchain `scripts/gate-m0.sh` passed: Noir test, real Node 20 proof, 
 ### M1 revalidation passed
 
 All 24 pinned vectors remain bit-for-bit identical with Noir beta.18, bb.js 2.1.11 and Solidity. The independent Solidity parity test passed unchanged (627,167 gas for the vector batch).
+
+### M2 revalidation passed
+
+All 9 circuit tests passed under Noir beta.18. This compiler requires shift operands to share a width; use u32 shift counts rather than beta.9's required u8 counts. No constraint was removed. Current ACIR opcode count is 1,504; pinned bb API reports **29,040 gates**, padded subgroup 32,768 (`scripts/circuit-info.mjs`). Native bb's optional JSON circuit-info path shells out to jq, so the API counter is used for this measurement.
