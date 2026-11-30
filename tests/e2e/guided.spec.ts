@@ -32,6 +32,6 @@ test('all seven guided steps, private explorer, auditor export, reset, and issue
  await page.getByRole('button',{name:'Reset demo',exact:true}).click();await expect(page.getByTestId('private-balance')).toHaveText('$0.00 dUSD');await expect(page.getByTestId('public-balance')).toHaveText('$10,000.00 dUSD');
  await page.setViewportSize({width:820,height:1180});await expect(page.getByTestId('private-balance')).toBeVisible();
  await page.screenshot({path:'tests/artifacts/wallet-tablet.png',fullPage:true});
- expect(relayBodies.length).toBe(2);for(const body of relayBodies){expect(body.proof.length).toBe(32450);expect(body.publicInputs).toHaveLength(8);const text=JSON.stringify(body);expect(text).not.toContain('blinding');expect(text).not.toContain('viewSecret');expect(text).not.toContain('Alice>');expect(text).not.toContain('Bob>');}
+ expect(relayBodies.length).toBe(2);for(const body of relayBodies){expect(body.proof.length).toBe(17282);expect(body.publicInputs).toHaveLength(8);const text=JSON.stringify(body);expect(text).not.toContain('blinding');expect(text).not.toContain('viewSecret');expect(text).not.toContain('Alice>');expect(text).not.toContain('Bob>');}
  expect(consoleLines).toContain('crossOriginIsolated === true');expect(errors).toEqual([]);
 });

@@ -138,3 +138,7 @@ The complete fresh-Anvil SDK/relayer scenario passed with 8,640-byte proofs: gui
 ### M5 revalidation passed
 
 Complete manual browser scenario passed on the fresh 2.1.11 contracts/relayer. Real worker proofs, relayer privacy row, auditor reveal, Carol/freeze blocks, auditor history, Bob $150 unshield and reset all work. Observed Bob ends $2,650 public / $250 private; reset restores Alice $10,000 / $0. Browser logs isolation true. The bb.js source bundle additionally selects the upstream `log/browser` variant; this removes Node-only `process`/transport initialization without changing crypto.
+
+### M6 revalidation passed
+
+Fresh headless Playwright passed all seven guided steps plus privacy assertions, auditor CSV, issuer mint/Add, reset, theme and tablet checks in 28.8s, with zero page/console errors. Current relay payload assertion is 8,640 bytes. Lighthouse accessibility remains **100** after the toolchain/browser-bundle update. Proceed to M7 only after this gate.

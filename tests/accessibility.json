@@ -1,6 +1,6 @@
 {
   "tool": "Lighthouse 12.8.2",
-  "url": "http://127.0.0.1:5173/",
+  "url": "http://127.0.0.1:5175/",
   "accessibility": 100,
-  "fetchTime": "2026-11-30T13:38:47.254Z"
+  "fetchTime": "2026-11-30T14:11:34.322Z"
 }
