@@ -202,3 +202,7 @@ The test browser shares the app container's network namespace and visits `http:/
 ### M7 passed
 
 Final default-port browser smoke passed: threaded Web Worker proof accepted onchain, expected private balance, reset to clean state, and zero console/page errors. All §13 acceptance criteria pass. Leave the Docker app running at localhost:5173, with clean demo state. Temporary native test servers and the obsolete emulation diagnostic container have been stopped.
+
+## Public source repository
+
+At the user's explicit request, publish the existing commit history to the public GitHub repository `orbmis/second-tokenization-poc`. Keep generated artifacts, installed dependencies, tool caches and machine-specific Docker settings ignored. The credential-pattern history scan found no provider credentials or private-key files; the deterministic Anvil mnemonic and demo persona seed are intentional public demo fixtures. README now contains the actual clone URL.
