@@ -9,8 +9,8 @@ A local, interactive confidential-token proof of concept on a standard EVM. Noir
 Prerequisites: Docker Engine/Desktop with Compose v2.24+, GNU Make, Bash and curl. Allocate at least 4 CPUs and 6 GB to Docker (8 GB recommended), and allow outbound access to npm, GitHub, container registries and the public Aztec CRS. Containers use native arm64 on Apple Silicon and native amd64 on Intel/AMD; no CPU emulation is required.
 
 ```sh
-git clone https://github.com/orbmis/second-tokenization-poc.git
-cd second-tokenization-poc
+git clone https://github.com/orbmis/token-veil.git
+cd token-veil
 make demo
 ```
 

@@ -206,3 +206,7 @@ Final default-port browser smoke passed: threaded Web Worker proof accepted onch
 ## Public source repository
 
 At the user's explicit request, publish the existing commit history to the public GitHub repository `orbmis/second-tokenization-poc`. Keep generated artifacts, installed dependencies, tool caches and machine-specific Docker settings ignored. The credential-pattern history scan found no provider credentials or private-key files; the deterministic Anvil mnemonic and demo persona seed are intentional public demo fixtures. README now contains the actual clone URL.
+
+## Repository rename
+
+At the user's request, rename the public GitHub repository to `orbmis/token-veil`. Update the local origin and README clone instructions to the new name; preserve the existing commit history and public visibility.
