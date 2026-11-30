@@ -41,3 +41,16 @@ Milestones execute in order. A later milestone starts only after the previous ga
 ### M2 passed
 
 `nargo test`: 9/9 passed (valid shield/transfer/unshield, duplicate spend, wrong nullifier, Carol, frozen sender, inflation, wrong root). `nargo info`: 1,508 ACIR opcodes. `bb gates --scheme ultra_honk`: 30,226 gates (before proving-system padding). Public inputs remain exactly the eight specified fields in the specified order.
+
+## M3 — contracts
+
+- Pool accepts only IERC20 and IEligibilityOracle; no identity/token implementation knowledge. Phase 3 registers the pool as a verified ERC-3643 holder, syncs this eligibility tree from Identity Registry state, and uses the token's own transfer checks when unshielding. The circuit/public inputs and auditor ciphertext copies stay unchanged.
+- Signed external amounts are limited to +/-u64 before field conversion; fees are zero and relay submissions bind the relayer to msg.sender. Deposits require an eligible caller and a zero relayer address.
+- Use SafeERC20, an entry guard, checks/effects before token interaction, field validation, and a 64-slot commitment root ring.
+- Deployment script is Node/viem in contracts/script/deploy.mjs; it writes deployments/31337.json and takes the post-deploy snapshot. This avoids adding forge-std solely for script utilities.
+- Optimiser runs changed from 200 to 1: generated verifier runtime is now 24,040 bytes (below EIP-170's 24,576 limit). Pool runtime 16,426 bytes. No contract-size bypass or generated-source edits.
+- M3 invariant suite randomizes ordering/replay/freeze of the real-proof scenario using ghost unspent-note values; 32 runs x 16 calls for each invariant. It is a bounded scenario invariant rather than arbitrary freshly proven values; fuzz tests separately mutate amounts and commitments.
+
+### M3 passed
+
+Forge: 12 tests pass, including 64-run public-data fuzz cases, two 512-call invariants, and real shield -> transfer -> unshield. Standard-limit Anvil deployment succeeded. Real proof generation warm times: shield 5.05s, transfer 2.98s, unshield 3.02s (Node, two WASM threads). Transaction gas is measured in M4 rather than inferred from aggregate Forge test gas.
