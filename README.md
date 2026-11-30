@@ -105,19 +105,19 @@ make test-local
 
 Install Foundry 1.5.1 for the native path. macOS build commands run the official native Linux bb CLI in a disposable Docker container through scripts/bb-docker.sh. macOS sandboxed agents may need access to Noir's cache lock and Foundry's system proxy APIs. The Docker workflow avoids host toolchain setup.
 
-`make test` performs the real M0 Solidity-verification check, G1 parity, all nine Noir circuit cases, Forge unit/fuzz/invariant tests with real shield/transfer/unshield proofs, SDK crypto tests, the full Anvil/relayer scenario (including two automatic merges), type checking, headless guided UI steps, and the strict licence gate. The scenario invariant suite randomizes valid/replayed/out-of-order scenario operations and freeze over 32 × 16 calls per invariant; it is not an exhaustive proof of protocol correctness. Lighthouse accessibility evidence is in [tests/accessibility.json](tests/accessibility.json).
+`make test` performs the real M0 Solidity-verification check, G1 parity, all ten Noir circuit cases, Forge unit/fuzz/invariant tests with real shield/transfer/unshield proofs, SDK crypto tests, the full Anvil/relayer scenario (including two automatic merges), type checking, headless guided UI steps, and the strict licence gate. The scenario invariant suite randomizes valid/replayed/out-of-order scenario operations and freeze over 32 × 16 calls per invariant; it is not an exhaustive proof of protocol correctness. Lighthouse accessibility evidence is in [tests/accessibility.json](tests/accessibility.json).
 
 For the external Lighthouse audit (not an application dependency), run Lighthouse 12.8.2 with `--only-categories=accessibility` against the app. The verified score is 100. Full generated reports, traces and screenshots are ignored local test artifacts.
 
 ## Measurements
 
-On the development Apple Silicon host, the 29,040-gate circuit produces a **8,640-byte ZK Keccak UltraHonk proof**. Pinned stack: Noir/nargo/noir_js 1.0.0-beta.18 and bb/bb.js 2.1.11. Warm Node proof generation plus local verification measured 3.27–3.61 seconds with two WASM threads. Observed browser proving stages were about 1.8–3.0 seconds with up to four threads; full UI confirmation took about 6.8–8.2 seconds, including relay simulation and receipt polling. Cold WASM/CRS fetches and hardware affect these times.
+On the development Apple Silicon host, the 29,052-gate circuit produces a **8,640-byte ZK Keccak UltraHonk proof**. Pinned stack: Noir/nargo/noir_js 1.0.0-beta.18 and bb/bb.js 2.1.11. Warm Node proof generation plus local verification measured 3.27–3.61 seconds with two WASM threads. Observed browser proving stages were about 1.8–3.0 seconds with up to four threads; full UI confirmation took about 6.8–8.2 seconds, including relay simulation and receipt polling. Cold WASM/CRS fetches and hardware affect these times.
 
 | Operation | Gas (measured Anvil receipt, representative) |
 |---|---:|
-| Shield 1,000 dUSD | 4,645,522 |
-| Transfer 400 dUSD | 4,556,647 |
-| Unshield 150 dUSD | 4,581,550 |
+| Shield 1,000 dUSD | 4,645,474 |
+| Transfer 400 dUSD | 4,556,707 |
+| Unshield 150 dUSD | 4,581,562 |
 
 Exact latest Node scenario samples are generated in [tests/metrics.json](tests/metrics.json). Ciphertext/proof calldata varies, so gas is approximate; token approval is a separate shield transaction and excluded from transact gas. Generated verifier runtime is 23,724 bytes at Solidity 0.8.27, optimiser runs 1, without via IR; standard EVM contract-size limits remain enabled.
 

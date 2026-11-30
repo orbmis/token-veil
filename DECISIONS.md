@@ -174,3 +174,7 @@ Fresh Playwright browser smoke passes with the strengthened circuit: isolation t
 ### M6 compliance revalidation passed
 
 Full fresh headless guided UI test passes with the strengthened circuit in 29.8s, zero browser errors; all seven steps, issuer actions, CSV, reveal privacy assertions and reset pass. The unchanged layout retains its measured Lighthouse accessibility score of 100.
+
+### Container browser origin
+
+The test browser shares the app container's network namespace and visits `http://127.0.0.1:5173`. Loopback is a secure context, so the production COOP/COEP headers enable SharedArrayBuffer and threaded proving. An internal `http://app` hostname is not a secure context. No browser security flags or proving checks are disabled.
