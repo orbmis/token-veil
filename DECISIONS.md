@@ -170,3 +170,7 @@ Full real-proof Anvil/relayer scenario, crypto/public-fixture checks and TypeScr
 ### M5 compliance revalidation passed
 
 Fresh Playwright browser smoke passes with the strengthened circuit: isolation true, real Web Worker proof accepted onchain, expected $1,000 private balance, reset back to zero, and no console/page errors. The visual screens and theme implementation are unchanged.
+
+### M6 compliance revalidation passed
+
+Full fresh headless guided UI test passes with the strengthened circuit in 29.8s, zero browser errors; all seven steps, issuer actions, CSV, reveal privacy assertions and reset pass. The unchanged layout retains its measured Lighthouse accessibility score of 100.
