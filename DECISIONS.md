@@ -118,3 +118,7 @@ Current pins: nargo/noir_js **1.0.0-beta.18**, bb/bb.js **2.1.11**. Official nat
 ### M0 revalidation passed
 
 Installed-toolchain `scripts/gate-m0.sh` passed: Noir test, real Node 20 proof, local proof verification, official native ARM CLI-generated unedited Solidity verifier, and Forge acceptance plus changed-public-input rejection. Proof size is now 5,184 bytes; warm hello proof/verification 0.31s. Earlier 0.87.0 measurements remain historical until subsequent gates are remeasured. Proceed to M1 only after this gate.
+
+### M1 revalidation passed
+
+All 24 pinned vectors remain bit-for-bit identical with Noir beta.18, bb.js 2.1.11 and Solidity. The independent Solidity parity test passed unchanged (627,167 gas for the vector batch).
