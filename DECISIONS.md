@@ -166,3 +166,7 @@ Regenerated the unedited 2.1.11 verifier for the strengthened circuit. All 13 Fo
 ### M4 compliance revalidation passed
 
 Full real-proof Anvil/relayer scenario, crypto/public-fixture checks and TypeScript pass with the strengthened circuit. Auto-merges, auditor decryption, root-change rejection, conservation and repeated reset remain correct.
+
+### M5 compliance revalidation passed
+
+Fresh Playwright browser smoke passes with the strengthened circuit: isolation true, real Web Worker proof accepted onchain, expected $1,000 private balance, reset back to zero, and no console/page errors. The visual screens and theme implementation are unchanged.
