@@ -103,3 +103,8 @@ Fresh headless Playwright run: 1/1 passed in 30.8s, all guided steps 1–6 plus 
 - Docker Desktop 4.4.2 on this host has an unresponsive daemon/socket. Preserve that VM and its existing workloads. Install and use a separate non-default Colima profile for packaging verification; do not switch the user's active Docker context.
 
 - Linux bb 0.87.0 requires GLIBC >=2.38 and GLIBCXX >=3.4.32. The first clean container build exposed this on Debian bookworm; use Ubuntu 24.04 runtime with the pinned official Node 20.18.1 binaries copied in. No ZK version change or verifier edit.
+
+- Apple Silicon validation exposed SIGILL in the official x86 bb CLI under Rosetta. The container includes QEMU as a build execution tool. If the exact checksum-verified binary exits with SIGILL on its version probe, a thin wrapper executes the same binary with QEMU's full CPU instruction emulation. Any other failure is fatal. Node/browser proving and generated verifier algorithms are unchanged.
+- Tree depths are compile-time circuit/pool parameters (16/10 in this POC); changing them requires rebuilding the circuit/verifier and SDK configuration. Root history is fixed at 64 as specified.
+- Generated verifier also calls the standard modexp precompile; document this additional EVM prerequisite explicitly alongside BN254 precompiles.
+- Auditor withdrawal memos identify the actual eligible destination (including a destination other than the sender); regression coverage inspects its authenticated auditor copy.

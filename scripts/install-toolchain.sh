@@ -25,6 +25,22 @@ fetch_tool(){
 fetch_tool "nargo-${noir_target}.tar.gz" "https://github.com/noir-lang/noir/releases/download/v${noir_version}/nargo-${noir_target}.tar.gz"
 fetch_tool "barretenberg-${bb_target}.tar.gz" "https://github.com/AztecProtocol/aztec-packages/releases/download/v${bb_version}/barretenberg-${bb_target}.tar.gz"
 .toolchain/bin/nargo --version | head -1 | grep -F "$noir_version"
-# Some upstream Linux release builds omit version text. Archive checksums pin
-# the binary identity; the real M0 proof and generated verifier pin compatibility.
-.toolchain/bin/bb --version
+# Probe the actual pinned native CLI. Older Apple Silicon Rosetta cannot execute
+# some x86 instructions used by this upstream binary; QEMU supplies those CPU
+# instructions without changing the CLI or cryptographic implementation.
+ulimit -c 0
+if .toolchain/bin/bb --version; then
+ :
+else
+ status=$?
+ if [[ "$status" != 132 ]] || ! command -v qemu-x86_64-static >/dev/null; then exit "$status"; fi
+ mv .toolchain/bin/bb .toolchain/bin/bb-native
+ cat > .toolchain/bin/bb <<'WRAPPER'
+#!/usr/bin/env bash
+export QEMU_CPU=max
+exec qemu-x86_64-static "$(dirname "$0")/bb-native" "$@"
+WRAPPER
+ chmod +x .toolchain/bin/bb
+ .toolchain/bin/bb --version
+ echo 'Pinned bb CLI uses QEMU CPU-instruction compatibility mode.'
+fi
