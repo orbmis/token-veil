@@ -35,6 +35,11 @@ contract PoolTest is PoolFixture {
   execute("unshield"); require(token.balanceOf(address(pool))==850_000000);
   require(token.balanceOf(BOB)==150_000000); require(pool.nextIndex()==6); require(pool.nullifierCount()==6);
  }
+ function testExternalDataCannotBeRebound() public {
+  (ShieldedPool.Proof memory p,ShieldedPool.ExtData memory e)=fixture("shield");
+  e.encOut0=hex"deadbeef"; p.publicInputs[3]=pool.extDataHash(e);
+  vm.prank(ALICE); vm.expectRevert(); pool.transact(p,e);
+ }
  function testNoNullifierAcceptedTwice() public { execute("shield"); vm.expectRevert(); execute("shield"); }
  function testFrozenKeyCannotSpend() public {
   execute("shield"); registry.update(registry.currentRoot()+1,ALICE,false);
