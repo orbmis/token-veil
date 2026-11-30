@@ -1,7 +1,9 @@
 # syntax=docker/dockerfile:1
 FROM ghcr.io/foundry-rs/foundry:v1.5.1 AS foundry
-FROM node:20.18.1-bookworm-slim AS runtime
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl git make libc++1 libomp5 && rm -rf /var/lib/apt/lists/*
+FROM node:20.18.1-bookworm-slim AS node
+FROM ubuntu:24.04 AS runtime
+COPY --from=node /usr/local /usr/local
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl git make libc++1 libomp5 libstdc++6 && rm -rf /var/lib/apt/lists/*
 COPY --from=foundry /usr/local/bin/forge /usr/local/bin/forge
 COPY --from=foundry /usr/local/bin/cast /usr/local/bin/cast
 COPY --from=foundry /usr/local/bin/anvil /usr/local/bin/anvil

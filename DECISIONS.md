@@ -101,3 +101,5 @@ Fresh headless Playwright run: 1/1 passed in 30.8s, all guided steps 1–6 plus 
 - Docker uses pinned Node/Foundry/nginx images, a shared build/deployer/relayer image, standard-limit Anvil, a read-only deployment volume for app/relayer, and nginx's same-origin RPC/API proxy. Only the app port is bound on loopback. Default amd64 containers provide the available pinned native bb CLI on both Intel and Apple Silicon Docker.
 - `make demo` starts a fresh project-owned Compose stack and opens the browser. `make test` builds a separate Playwright-enabled test image; `make test-local` targets an already-running native dev stack. Neither demo nor container tests require host Node.
 - Docker Desktop 4.4.2 on this host has an unresponsive daemon/socket. Preserve that VM and its existing workloads. Install and use a separate non-default Colima profile for packaging verification; do not switch the user's active Docker context.
+
+- Linux bb 0.87.0 requires GLIBC >=2.38 and GLIBCXX >=3.4.32. The first clean container build exposed this on Debian bookworm; use Ubuntu 24.04 runtime with the pinned official Node 20.18.1 binaries copied in. No ZK version change or verifier edit.
