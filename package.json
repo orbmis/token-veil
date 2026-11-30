@@ -1,0 +1,6 @@
+{
+  "name": "shielded-dusd", "version": "0.1.0", "private": true, "license": "MIT",
+  "packageManager": "pnpm@9.15.9",
+  "scripts": {"gate:m0": "bash scripts/gate-m0.sh"},
+  "devDependencies": {"@aztec/bb.js": "0.87.0", "@noir-lang/noir_js": "1.0.0-beta.9"}
+}
