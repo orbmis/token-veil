@@ -10,7 +10,21 @@ case "$(uname -s)-$(uname -m)" in
  Darwin-x86_64) noir_target=x86_64-apple-darwin; bb_target=amd64-darwin;;
  *) echo 'Use the amd64 Docker image for this platform.' >&2; exit 1;;
 esac
-if ! test -x .toolchain/bin/nargo; then curl -fLsS --retry 3 "https://github.com/noir-lang/noir/releases/download/v${noir_version}/nargo-${noir_target}.tar.gz" | tar -xz -C .toolchain/bin; fi
-if ! test -x .toolchain/bin/bb; then curl -fLsS --retry 3 "https://github.com/AztecProtocol/aztec-packages/releases/download/v${bb_version}/barretenberg-${bb_target}.tar.gz" | tar -xz -C .toolchain/bin; fi
+mkdir -p .toolchain/downloads
+fetch_tool(){
+ local file="$1" url="$2"
+ local expected actual
+ expected=$(awk -v file="$file" '$2==file {print $1}' scripts/toolchain-checksums.txt)
+ test -n "$expected" || { echo "No pinned checksum for $file. Use Docker." >&2; exit 1; }
+ if ! test -f ".toolchain/downloads/$file"; then curl -fLsS --retry 3 "$url" -o ".toolchain/downloads/$file"; fi
+ actual=$(openssl dgst -sha256 ".toolchain/downloads/$file" | awk '{print $NF}')
+ test "$actual" = "$expected" || { echo "Checksum mismatch: $file" >&2; exit 1; }
+ tar -xzf ".toolchain/downloads/$file" -C .toolchain/bin
+ echo "Verified archive: $file ($actual)"
+}
+fetch_tool "nargo-${noir_target}.tar.gz" "https://github.com/noir-lang/noir/releases/download/v${noir_version}/nargo-${noir_target}.tar.gz"
+fetch_tool "barretenberg-${bb_target}.tar.gz" "https://github.com/AztecProtocol/aztec-packages/releases/download/v${bb_version}/barretenberg-${bb_target}.tar.gz"
 .toolchain/bin/nargo --version | head -1 | grep -F "$noir_version"
-.toolchain/bin/bb --version | grep -F "$bb_version"
+# Some upstream Linux release builds omit version text. Archive checksums pin
+# the binary identity; the real M0 proof and generated verifier pin compatibility.
+.toolchain/bin/bb --version

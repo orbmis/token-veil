@@ -51,7 +51,8 @@ export class DemoClient {
   if(selected===null)return {needsMerge:true};
   if(kind==='merge'&&selected.length!==2)throw Error('Two notes are needed to merge.');
   const total=selected.reduce((a,n)=>a+n.amount,0n),external=kind==='shield'?value:kind==='unshield'?-value:0n;
-  const actionMemo=memo||`${sender.name}>${kind==='transfer'?(this.people[ti]?.name??'External'):sender.name}:${kind}`;
+  const memoRecipient=kind==='transfer'?(this.people[ti]?.name??'External'):kind==='unshield'?(this.people.find(p=>p.address.toLowerCase()===recipient.toLowerCase())?.name??recipient):sender.name;
+  const actionMemo=memo||`${sender.name}>${memoRecipient}:${kind}`;
   const output0=newNote(kind==='merge'?total:value,target.pk,actionMemo),output1=newNote(kind==='shield'||kind==='merge'?0n:total-value,sender.pk,actionMemo);
   if(kind==='unshield')output0.amount=total-value;
   if(kind==='unshield')output1.amount=0n;

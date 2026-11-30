@@ -24,7 +24,7 @@ test('all seven guided steps, private explorer, auditor export, reset, and issue
  await run();await expect(page.getByTestId('auditor-truth').filter({hasText:'Alice → Bob · $400.00 dUSD'})).toBeVisible();
  const downloaded=page.waitForEvent('download');await page.getByRole('button',{name:'Export CSV'}).click();const file=await downloaded;expect(file.suggestedFilename()).toBe('veil-auditor-history.csv');const stream=await file.createReadStream(),chunks=[];for await(const c of stream!)chunks.push(c);expect(Buffer.concat(chunks).toString()).toContain('Alice → Bob · $400.00 dUSD');
  await next();await run();await expect(page.getByTestId('public-balance')).toHaveText('$2,650.00 dUSD');await expect(page.getByTestId('private-balance')).toHaveText('$250.00 dUSD');await next();
- await expect(page.getByText('Guided demo complete',{exact:true})).toBeVisible();
+ await expect(page.getByText('Guided demo complete',{exact:true})).toBeVisible();await expect(page.getByRole('table',{name:'What leaked versus what stayed private'})).toBeVisible();
  await page.getByRole('button',{name:'Close guided demo'}).click();
  await page.getByRole('button',{name:'Use dark mode'}).click();await expect(page.locator('html')).toHaveClass('dark');await page.getByRole('button',{name:'Use light mode'}).click();
  await page.getByLabel('Active persona').selectOption('Issuer');await page.getByLabel('Amount (dUSD)',{exact:true}).fill('25');await page.getByRole('button',{name:'Mint dUSD',exact:true}).click();await expect(page.getByText('Demo dUSD minted.',{exact:true})).toBeVisible();

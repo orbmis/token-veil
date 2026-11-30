@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {Noir} from '@noir-lang/noir_js';
-import {createDemoClient,prove,cm} from '../packages/sdk/src/index';
+import {createDemoClient,prove,cm,decrypt} from '../packages/sdk/src/index';
 const d=JSON.parse(readFileSync('deployments/31337.json','utf8')),circuit=JSON.parse(readFileSync('circuits/transact/target/transact.json','utf8'));
 const client=await createDemoClient(d,process.env.RPC_URL??'http://127.0.0.1:8545',process.env.RELAYER_URL??'http://127.0.0.1:3001');
 const alice=client.person('Alice'),bob=client.person('Bob');
@@ -31,6 +31,7 @@ assert.equal(await client.read('token','balanceOf',[bob.address]),2650_000000n);
 const unspent=(await Promise.all([alice,bob].map(p=>client.scan(p)))).flatMap(s=>s.notes).filter(n=>!n.spent).reduce((a,n)=>a+n.amount,0n);
 assert.equal(unspent,850_000000n);assert.equal(await client.read('token','balanceOf',[d.pool]),unspent);
 assert.equal((await client.scan(client.person('Auditor'))).auditor.length,6);
+const toAlice:any=await client.prepare(bob,'unshield',1n,alice.address);assert.equal(decrypt(toAlice.ext.encAuditor0,client.person('Auditor').viewSecret)?.memo,'Bob>Alice:unshield');
 // Fragmentation: force an automatic merge before a two-input spend.
 await act(alice,'shield',10_000000n,'Alice');await act(alice,'shield',10_000000n,'Alice');await act(alice,'shield',10_000000n,'Alice');
 await act(alice,'transfer',625_000000n,'Bob');

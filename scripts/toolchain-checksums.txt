@@ -1,0 +1,4 @@
+7a7fce332e72a5e81b20570ccdcb8f2b1dfea86e3c724910ddc3133c838a09a2  nargo-x86_64-unknown-linux-gnu.tar.gz
+829b714287085ff4562ba2c64f9c8128463650d833bdd1db5d5a33471dcd67cb  barretenberg-amd64-linux.tar.gz
+50203fcdc9b987aa9b470f776bd497914893c0d39ae5bc09d320b6c5511fde91  nargo-aarch64-apple-darwin.tar.gz
+29007919d4badea047f660f55bcbc38acd6e88f07722cc63f84baec816be1751  barretenberg-arm64-darwin.tar.gz
