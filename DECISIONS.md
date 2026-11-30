@@ -178,3 +178,27 @@ Full fresh headless guided UI test passes with the strengthened circuit in 29.8s
 ### Container browser origin
 
 The test browser shares the app container's network namespace and visits `http://127.0.0.1:5173`. Loopback is a secure context, so the production COOP/COEP headers enable SharedArrayBuffer and threaded proving. An internal `http://app` hostname is not a secure context. No browser security flags or proving checks are disabled.
+
+## M7 final acceptance evidence
+
+- A separate clean local Git clone (`/tmp/shielded-dusd-clean`) has no host dependencies, toolchain, circuit targets or local Docker overrides. `make test` completed with exit 0 using native ARM Linux containers on the isolated 4-CPU / 6-GB Docker VM. All ten Noir cases, 24 hash vectors, 13 Forge tests (including 64-run fuzz tests and 32 × 16 invariant calls), SDK crypto, real-proof SDK/relayer integration, TypeScript, Playwright and licence checks pass.
+- Production Playwright passed in 32.7 seconds with `crossOriginIsolated === true`, all seven guided steps, private explorer/reveal assertions, issuer mint/Add, auditor CSV, themes/tablet, reset, and zero console/page errors.
+- Production nginx app Lighthouse 12.8.2 accessibility score: **100**, recorded in `tests/accessibility.json`.
+- Clean-clone `make demo` opened `http://localhost:5173` and exited 0 in **25.18 seconds**, with existing Docker build caches. The earlier initial build reached service health in 154 seconds; that measurement preceded the RPC readiness fix and is not claimed as a working-app measurement. Network downloads affect first-build timing. Exact final environment/timing is recorded in `tests/packaging.json`.
+- The strict licence gate passes for **202 locked packages / 30 direct dependencies**. No allowlist exception was added. Generated verifier, browser bundle and production deployment use the final nonzero-owner circuit and pinned beta.18 / 2.1.11 stack. Earlier entries are chronological history; this section and the ordered revalidation entries describe the delivered configuration.
+
+| §13 criterion | Passing evidence |
+|---|---|
+| 1: clean clone + one-command launch, under ten minutes | Successful timed clean-clone launch above; production app at default port 5173 |
+| 2: seven guided steps + reset | Production-container Playwright guided scenario and final default-port smoke |
+| 3: public transfer hides amount/parties; auditor sees them | Playwright raw row and reveal assertions; auditor CSV/decryption tests |
+| 4: Carol/frozen Bob blocked in UI, circuit and onchain | Noir negative cases, SDK scenario, stale-current-root rejection, Forge freeze/recipient tests, guided UI |
+| 5: pool balance equals unspent value | Forge conservation invariant and real shield/transfer/unshield scenario |
+| 6: make test runs every required layer | Complete clean-clone Docker make test exit 0 |
+| 7: strict dependency licences + inventory | Licence checker and negative policy checks; LICENSES.md and full lock inventory |
+| 8: architecture, run/host, privacy, limits, measurements | README Mermaid, Docker/HTTPS instructions, privacy table, limitations and measured proof/gas table |
+| 9: decisions and deviations | Chronological decisions, exact hash domains/depths, tool pins, interoperability fixes, encryption limits and Phase 3 seams above |
+
+### M7 passed
+
+Final default-port browser smoke passed: threaded Web Worker proof accepted onchain, expected private balance, reset to clean state, and zero console/page errors. All §13 acceptance criteria pass. Leave the Docker app running at localhost:5173, with clean demo state. Temporary native test servers and the obsolete emulation diagnostic container have been stopped.

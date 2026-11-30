@@ -14,7 +14,7 @@ cd second-tokenization-poc
 make demo
 ```
 
-The app opens at [localhost:5173](http://localhost:5173). `APP_PORT=5174 make demo` selects another port. Optional ignored `.demo.local.mk` settings can select a non-default Docker client/socket for this checkout. Each launch starts a fresh **project-owned** Compose stack; it does not stop other Compose projects. The chain and relayer have no published ports. First launch downloads/builds the pinned tools and circuits; subsequent builds reuse Docker layers.
+The app opens at [localhost:5173](http://localhost:5173). `APP_PORT=5174 make demo` selects another port. Optional ignored `.demo.local.mk` settings can select a non-default Docker client/socket for this checkout. Each launch starts a fresh **project-owned** Compose stack; it does not stop other Compose projects. The chain and relayer have no published ports. First launch downloads/builds the pinned tools and circuits; subsequent builds reuse Docker layers. The verified clean-clone launch took 25.18 seconds on Apple Silicon with a 4-CPU / 6-GB Docker VM and existing build caches; download time depends on the network. Packaging evidence is in [tests/packaging.json](tests/packaging.json).
 
 ```sh
 make test           # fresh Docker stack; Noir, Forge, SDK/relayer, Playwright, licences

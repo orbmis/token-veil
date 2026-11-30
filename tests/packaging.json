@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-30",
+  "command": "make demo",
+  "checkout": "clean local git clone; no host node_modules or toolchain",
+  "platform": "Apple Silicon; native Linux arm64; 4 CPUs / 6 GB Docker VM",
+  "dockerCache": "existing image/build cache",
+  "url": "http://localhost:5173",
+  "seconds": 25.18,
+  "exitCode": 0,
+  "fullDockerMakeTest": "passed: Noir, Forge, SDK/relayer, TypeScript, Playwright, licences",
+  "playwrightSeconds": 32.7,
+  "accessibility": 100,
+  "lockedPackages": 202,
+  "defaultPortBrowserSmoke": "passed: isolation true, real worker proof accepted onchain, reset, zero browser errors"
+}
