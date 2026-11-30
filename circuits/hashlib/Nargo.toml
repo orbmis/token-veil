@@ -1,0 +1,5 @@
+[package]
+name = "hashlib"
+type = "lib"
+authors = [""]
+[dependencies]

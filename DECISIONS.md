@@ -20,3 +20,14 @@ Milestones execute in order. A later milestone starts only after the previous ga
 - `forge test --root contracts --match-contract HelloVerifierTest -vv`: 1/1 passed, including rejection of changed public input. Test gas 8,289,676 includes deployment and two verifications; not transact gas.
 - Use Solidity 0.8.27, optimiser 200 runs, without via IR. The generated verifier hits a Yul stack error with via IR; normal compilation succeeds unchanged.
 - On this macOS host, Noir needs its home cache lock and Forge needs system proxy APIs outside the sandbox. Run those checks with execution escalation; this changes no project security checks.
+
+## M1 — hash parity
+
+- Vendor the MIT `LibPoseidon2Yul.sol` from zemse/poseidon2-evm revision `30c69861b6bf2cb1a93583e05a4713c275f1bc28`, retain its licence in contracts/vendor. No external deployed hasher dependency.
+- Fixed-length Poseidon2 sponge: BN254, width 4, rate 3, capacity `arity * 2^64`, one permutation for 1–3 input fields. Noir permutation is the independent reference; TS uses pinned bb.js.
+- Resolve §5's 1–3 payload inputs plus domain by nesting: `H_D(x...) = Poseidon2(domain, Poseidon2(x...))`. Every permutation hash takes at most 3 fields. This costs an extra hash and avoids ambiguous sponge padding.
+- Domain constants: PK=1, CM=2, NF=3, commitment-tree NODE=4, eligibility-tree NODE=5, ZERO=6. Zero commitment leaf `H_ZERO(0)`; eligibility empty leaf is literal zero. Use the spec depths 16 and 10.
+
+### M1 / G1 passed
+
+24 fixed vectors (8 of each arity, including zero and p-1) match Noir execution, bb.js TypeScript, and Solidity. `HashParityTest.test24NoirVectors` passed (627,023 gas for the entire vector batch). Vectors are checked in at circuits/hash_parity/vectors.json.

@@ -1,0 +1,6 @@
+[package]
+name = "hash_parity"
+type = "bin"
+authors = [""]
+[dependencies]
+hashlib = { path = "../hashlib" }
