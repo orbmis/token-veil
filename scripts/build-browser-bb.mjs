@@ -13,7 +13,7 @@ const plugin={name:'upstream-browser-variants',setup(b){
  b.onResolve({filter:/\.js$/},args=>{
   if(!args.importer.startsWith(root))return;
   const candidate=resolve(dirname(args.importer),args.path);
-  const mapped=candidate.replace(/\/(factory|helpers|fetch_code|crs|random)\/node\//,'/$1/browser/');
+  const mapped=candidate.replace(/\/(factory|helpers|fetch_code|crs|random|log)\/node\//,'/$1/browser/');
   if(mapped!==candidate)return {path:mapped};
  });
  b.onResolve({filter:/\.wasm\.gz$/},()=>({path:'bb-wasm',namespace:'bb-wasm'}));

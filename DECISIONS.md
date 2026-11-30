@@ -134,3 +134,7 @@ All 13 Forge tests passed: real shield/transfer/unshield, 64-run fuzz cases, two
 ### M4 revalidation passed
 
 The complete fresh-Anvil SDK/relayer scenario passed with 8,640-byte proofs: guided transfers, circuit rejection for Carol/frozen root, onchain stale-root rejection, auditor copies, eligible third-party withdrawal memo, conservation, two automatic merges and repeated reset. Crypto tests and TypeScript pass. Deployer now reads checked-in **public-only** persona constants, verified against client-derived identities; it does not derive spending/viewing secrets even transiently. Only issuer/relayer demo EVM signing keys are used by their respective services. Proceed to M5 only after this gate.
+
+### M5 revalidation passed
+
+Complete manual browser scenario passed on the fresh 2.1.11 contracts/relayer. Real worker proofs, relayer privacy row, auditor reveal, Carol/freeze blocks, auditor history, Bob $150 unshield and reset all work. Observed Bob ends $2,650 public / $250 private; reset restores Alice $10,000 / $0. Browser logs isolation true. The bb.js source bundle additionally selects the upstream `log/browser` variant; this removes Node-only `process`/transport initialization without changing crypto.
