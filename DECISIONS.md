@@ -108,3 +108,13 @@ Fresh headless Playwright run: 1/1 passed in 30.8s, all guided steps 1–6 plus 
 - Tree depths are compile-time circuit/pool parameters (16/10 in this POC); changing them requires rebuilding the circuit/verifier and SDK configuration. Root history is fixed at 64 as specified.
 - Generated verifier also calls the standard modexp precompile; document this additional EVM prerequisite explicitly alongside BN254 precompiles.
 - Auditor withdrawal memos identify the actual eligible destination (including a destination other than the sender); regression coverage inspects its authenticated auditor copy.
+
+## Toolchain portability correction — gates revalidated in order
+
+The 0.87.0 Linux binary proved unsuitable for standard Apple Silicon Docker: native Rosetta raised SIGILL and both generic/native QEMU attempts failed. Those attempted emulation approaches are abandoned and are **not** part of the final Dockerfile. This supersedes the earlier M7 emulation decisions.
+
+Current pins: nargo/noir_js **1.0.0-beta.18**, bb/bb.js **2.1.11**. Official native Linux amd64 and arm64 assets are checksum-pinned. Compose builds for the host architecture; Ubuntu 24.04 remains the native runtime. macOS native-development commands transport public circuit/VK artifacts to the official Linux CLI in a disposable Docker container; application proof generation remains inside the browser worker. No proof mode was weakened: `keccakZK: true`; CLI 2.1.11 is ZK by default, with no `--disable_zk` flag.
+
+### M0 revalidation passed
+
+Installed-toolchain `scripts/gate-m0.sh` passed: Noir test, real Node 20 proof, local proof verification, official native ARM CLI-generated unedited Solidity verifier, and Forge acceptance plus changed-public-input rejection. Proof size is now 5,184 bytes; warm hello proof/verification 0.31s. Earlier 0.87.0 measurements remain historical until subsequent gates are remeasured. Proceed to M1 only after this gate.
