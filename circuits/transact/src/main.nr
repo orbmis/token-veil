@@ -33,6 +33,8 @@ fn main(
         let pk = tagged(1, [input.sk]);
         // Section 6.2: only nonzero notes require commitment membership.
         if input.amount > 0 {
+            // Section 6.5: zero denotes empty/frozen, never an eligible owner.
+            assert(pk != 0);
             assert(root(cm(input.amount,pk,input.blinding), input.leaf_index, input.merkle_path,4) == commitment_root);
             // Section 6.5: prove spending key is currently eligible.
             assert(root(pk,input.eligibility_index,input.eligibility_path,5) == eligibility_root);
@@ -43,6 +45,7 @@ fn main(
         assert(commitments_out[i] == cm(outputs[i].amount,outputs[i].pk,outputs[i].blinding));
         // Section 6.5: nonzero recipients must be eligible.
         if outputs[i].amount > 0 {
+            assert(outputs[i].pk != 0);
             assert(root(outputs[i].pk,outputs[i].eligibility_index,outputs[i].eligibility_path,5) == eligibility_root);
         }
     }
@@ -101,4 +104,15 @@ fn valid_unshield() { let (cr,er,ins,mut outs)=fixtures(); outs[0].amount=10; ru
 fn wrong_nullifier() {
     let (cr,er,ins,outs)=fixtures();
     main(cr,er,0,123,[1,nf(ins[1])],[cm(60,outs[0].pk,66),cm(40,outs[1].pk,77)],ins,outs);
+}
+#[test(should_fail)]
+fn empty_eligibility_leaf_is_not_an_owner() {
+    let (cr,er,ins,mut outs)=fixtures();
+    let mut empty_path = [0;10];
+    for i in 1..10 { empty_path[i]=tagged(5,[empty_path[i-1],empty_path[i-1]]); }
+    empty_path[1]=tagged(5,[outs[0].pk,outs[1].pk]);
+    outs[1].pk=0;
+    outs[1].eligibility_index=2;
+    outs[1].eligibility_path=empty_path;
+    run(cr,er,0,ins,outs);
 }

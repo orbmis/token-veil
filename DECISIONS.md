@@ -150,3 +150,11 @@ Fresh headless Playwright passed all seven guided steps plus privacy assertions,
 - Optional ignored `.demo.local.mk` selects the isolated local engine for this checkout, without changing the user's active Docker context. It is excluded from clean clones/build contexts. Make's standard default remains `docker`.
 
 - Native clean-checkout container build/start reached service health in 154 seconds (measured process start to log completion). Production inspection then exposed nginx forwarding `/rpc` to Anvil unchanged, which returns 404. Normalize the upstream URI to `/` and add an actual JSON-RPC response to the readiness gate; service health alone is insufficient. The working-app timing is measured again after this fix.
+
+## Empty-leaf compliance correction — ordered revalidation
+
+Final review reproduced a valid witness that assigned a nonzero output to pk=0 using an empty eligibility leaf. Zero denotes empty/frozen, so membership alone is insufficient. Add explicit nonzero-owner checks for every non-dummy input/output; dummy behavior and all other constraints remain unchanged. The regression failed against the previous circuit because the forbidden witness was accepted, then passed after the added constraints.
+
+### M2 compliance revalidation passed
+
+10/10 Noir cases pass, including the new empty-leaf rejection. Current circuit: **1,520 ACIR opcodes, 29,052 gates, subgroup 32,768**. No public inputs, note formats or tree hashes changed. Regenerate the verifier and revalidate downstream gates in order.
