@@ -12,3 +12,6 @@ app/dist/
 playwright-report/
 test-results/
 tests/artifacts/
+
+packages/sdk/browser-bb/
+app/public/*.gz

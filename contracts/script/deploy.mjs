@@ -21,4 +21,4 @@ const pool=await deploy('ShieldedPool','ShieldedPool',[token,eligibility,verifie
 for(let i=0;i<4;i++){await write(token,'DemoUSD','mint',[personas[i].address,[1000000n,10000n,2500n,5000n][i]*1000000n]);await write(eligibility,'EligibilityRegistry','update',[tree.root,personas[i].address,i!==3]);}
 const snapshot=await client.request({method:'evm_snapshot'});
 const deployment={chainId:31337,token,eligibility,verifier,pool,personas,snapshot,deployedAt:new Date().toISOString(),abis:{token:artifact('DemoUSD','DemoUSD').abi,eligibility:artifact('EligibilityRegistry','EligibilityRegistry').abi,pool:artifact('ShieldedPool','ShieldedPool').abi}};
-mkdirSync('deployments',{recursive:true});writeFileSync('deployments/31337.json',JSON.stringify(deployment,null,2)+'\n');console.log(`Deployed Shielded dUSD: ${pool}`);
+const directory=process.env.DEPLOYMENT_DIR??'deployments';mkdirSync(directory,{recursive:true});writeFileSync(`${directory}/31337.json`,JSON.stringify(deployment,null,2)+'\n');console.log(`Deployed Shielded dUSD: ${pool}`);

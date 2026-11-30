@@ -3,7 +3,7 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import {Noir} from '@noir-lang/noir_js';
 import {createDemoClient,prove,cm} from '../packages/sdk/src/index';
 const d=JSON.parse(readFileSync('deployments/31337.json','utf8')),circuit=JSON.parse(readFileSync('circuits/transact/target/transact.json','utf8'));
-const client=await createDemoClient(d,'http://127.0.0.1:8545','http://127.0.0.1:3001');
+const client=await createDemoClient(d,process.env.RPC_URL??'http://127.0.0.1:8545',process.env.RELAYER_URL??'http://127.0.0.1:3001');
 const alice=client.person('Alice'),bob=client.person('Bob');
 await client.reset();console.log("M4: reset complete");
 const metrics=[];
@@ -34,7 +34,7 @@ assert.equal((await client.scan(client.person('Auditor'))).auditor.length,6);
 // Fragmentation: force an automatic merge before a two-input spend.
 await act(alice,'shield',10_000000n,'Alice');await act(alice,'shield',10_000000n,'Alice');await act(alice,'shield',10_000000n,'Alice');
 await act(alice,'transfer',625_000000n,'Bob');
-assert.equal(await client.read('pool','nextIndex'),18n); // merge + transfer add 4 leaves.
+assert.equal(await client.read('pool','nextIndex'),18n); // two merges + transfer add 6 leaves.
 await client.reset();assert.equal((await client.scan(alice)).notes.length,0);assert.equal(await client.read('token','balanceOf',[alice.address]),10000_000000n);
 await client.reset();assert.equal(await client.read('pool','nextIndex'),0n);
 writeFileSync('tests/metrics.json',JSON.stringify(metrics,null,2)+'\n');

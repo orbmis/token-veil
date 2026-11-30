@@ -1,0 +1,24 @@
+name: Gates
+on: [push, pull_request]
+jobs:
+  licences:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '20.18.1'}
+      - run: npm install -g pnpm@9.15.9
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm licences:refresh
+      - run: git diff --exit-code -- LICENSES.md licences/npm.json
+      - run: pnpm licences
+  end-to-end:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: make test
+      - if: always()
+        run: docker compose logs --no-color
+      - if: always()
+        run: make stop

@@ -4,7 +4,7 @@ import {QueryClient,QueryClientProvider,useQuery,useQueryClient} from '@tanstack
 import {ShieldCheck,Wallet,Landmark,ScanEye,Globe,Compass,Copy,Sun,Moon,Check,LockKeyhole,Eye,Coins,ArrowDownToLine,Send,ArrowUpFromLine,Play,RotateCcw,X,CheckCircle2,LoaderCircle,ChevronRight,ChevronLeft,ExternalLink} from 'lucide-react';
 import {createDemoClient,amount,decodeAddress} from '@shielded/sdk';
 import {Button} from './components/ui/button';
-import '@fontsource/inter/400.css';import '@fontsource/inter/500.css';import '@fontsource/inter/600.css';import '@fontsource/inter/700.css';
+
 import './style.css';
 const money=(value:any)=>`${new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(value??0)/1e6)} dUSD`;
 const short=(s:any)=>String(s).length>18?`${String(s).slice(0,8)}…${String(s).slice(-6)}`:String(s);

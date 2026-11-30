@@ -1,0 +1,16 @@
+.git
+**/node_modules
+.toolchain
+**/target
+contracts/out
+contracts/cache
+cache
+app/dist
+app/public/*.json
+app/public/*.wasm
+test-results
+playwright-report
+tests/artifacts
+
+packages/sdk/browser-bb
+app/public/*.gz

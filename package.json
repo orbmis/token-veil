@@ -5,7 +5,14 @@
   "license": "MIT",
   "packageManager": "pnpm@9.15.9",
   "scripts": {
-    "gate:m0": "bash scripts/gate-m0.sh"
+    "gate:m0": "bash scripts/gate-m0.sh",
+    "demo": "make demo",
+    "test": "make test",
+    "test:local": "bash scripts/test-all.sh",
+    "licences": "node scripts/licences.mjs",
+    "licences:refresh": "node scripts/licences.mjs --refresh",
+    "build-circuits": "bash scripts/build-circuits.sh",
+    "prepare-app": "node scripts/prepare-app.mjs"
   },
   "devDependencies": {
     "@aztec/bb.js": "0.87.0",
@@ -13,9 +20,19 @@
     "@openzeppelin/contracts": "5.4.0",
     "@playwright/test": "1.56.1",
     "@types/node": "22.19.1",
+    "buffer": "6.0.3",
+    "esbuild": "0.25.12",
+    "idb-keyval": "6.2.2",
     "tsx": "4.20.6",
     "typescript": "5.9.3",
-    "viem": "2.38.5"
+    "viem": "2.38.5",
+    "yaml": "2.8.1"
   },
-  "type": "module"
+  "type": "module",
+  "pnpm": {
+    "overrides": {
+      "pako": "link:./packages/compression",
+      "@aztec/bb.js>tslib": "-"
+    }
+  }
 }

@@ -1,0 +1,1 @@
+{"name":"@shielded/compression","version":"1.0.0","private":true,"type":"module","license":"MIT","exports":"./index.js","dependencies":{"fflate":"0.8.3"}}

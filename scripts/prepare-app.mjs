@@ -1,3 +1,4 @@
+import './build-browser-bb.mjs';
 import {copyFileSync,mkdirSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {dirname,resolve} from 'node:path';
