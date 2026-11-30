@@ -148,3 +148,5 @@ Fresh headless Playwright passed all seven guided steps plus privacy assertions,
 - Current strict licence inventory covers 202 locked npm packages, all allowed; root/SDK ZK pins are 2.1.11 / beta.18. Earlier 191-package counts and 0.87.0 proof/gas figures are historical.
 - Build native Linux arm64/amd64 containers and run the matching official bb CLI. No QEMU/CPU-emulation dependency remains in the final Dockerfile.
 - Optional ignored `.demo.local.mk` selects the isolated local engine for this checkout, without changing the user's active Docker context. It is excluded from clean clones/build contexts. Make's standard default remains `docker`.
+
+- Native clean-checkout container build/start reached service health in 154 seconds (measured process start to log completion). Production inspection then exposed nginx forwarding `/rpc` to Anvil unchanged, which returns 404. Normalize the upstream URI to `/` and add an actual JSON-RPC response to the readiness gate; service health alone is insufficient. The working-app timing is measured again after this fix.

@@ -17,7 +17,7 @@ for ((i=0;i<${#args[@]};i++)); do
  esac
 done
 run(){
- tar -cf - "${inputs[@]}" | docker run --rm -i --platform "linux/$arch" -w /work ubuntu:24.04 bash -c '
+ COPYFILE_DISABLE=1 tar -cf - "${inputs[@]}" | "${DOCKER:-docker}" run --rm -i --platform "linux/$arch" -w /work ubuntu:24.04 bash -c '
   set -euo pipefail
   archive="$1";output="$2";shift 2
   tar -xf - -C /work

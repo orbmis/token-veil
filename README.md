@@ -115,9 +115,9 @@ On the development Apple Silicon host, the 29,040-gate circuit produces a **8,64
 
 | Operation | Gas (measured Anvil receipt, representative) |
 |---|---:|
-| Shield 1,000 dUSD | 5,021,096 |
-| Transfer 400 dUSD | 4,932,317 |
-| Unshield 150 dUSD | 4,957,268 |
+| Shield 1,000 dUSD | 4,645,522 |
+| Transfer 400 dUSD | 4,556,647 |
+| Unshield 150 dUSD | 4,581,550 |
 
 Exact latest Node scenario samples are generated in [tests/metrics.json](tests/metrics.json). Ciphertext/proof calldata varies, so gas is approximate; token approval is a separate shield transaction and excluded from transact gas. Generated verifier runtime is 23,724 bytes at Solidity 0.8.27, optimiser runs 1, without via IR; standard EVM contract-size limits remain enabled.
 

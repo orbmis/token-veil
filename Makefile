@@ -1,7 +1,7 @@
 SHELL := /bin/bash
 -include .demo.local.mk
 DOCKER ?= docker
-export APP_PORT
+export DOCKER APP_PORT
 ifneq ($(DOCKER_HOST),)
 export DOCKER_HOST
 endif
