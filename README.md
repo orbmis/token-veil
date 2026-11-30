@@ -6,7 +6,7 @@ A local, interactive confidential-token proof of concept on a standard EVM. Noir
 
 ## Run
 
-Prerequisites: Docker Engine/Desktop with Compose v2+, GNU Make, Bash and curl. Allocate at least 4 CPUs and 6 GB to Docker (8 GB recommended), and allow outbound access to npm, GitHub, container registries and the public Aztec CRS. Apple Silicon uses amd64 emulation for the pinned native bb build tools.
+Prerequisites: Docker Engine/Desktop with Compose v2.24+, GNU Make, Bash and curl. Allocate at least 4 CPUs and 6 GB to Docker (8 GB recommended), and allow outbound access to npm, GitHub, container registries and the public Aztec CRS. Containers use native arm64 on Apple Silicon and native amd64 on Intel/AMD; no CPU emulation is required.
 
 ```sh
 git clone <this-repository-url>
@@ -14,7 +14,7 @@ cd second-tokenization-poc
 make demo
 ```
 
-The app opens at [localhost:5173](http://localhost:5173). `APP_PORT=5174 make demo` selects another port. Each launch starts a fresh **project-owned** Compose stack; it does not stop other Compose projects. The chain and relayer have no published ports. First launch downloads/builds the pinned tools and circuits; subsequent builds reuse Docker layers.
+The app opens at [localhost:5173](http://localhost:5173). `APP_PORT=5174 make demo` selects another port. Optional ignored `.demo.local.mk` settings can select a non-default Docker client/socket for this checkout. Each launch starts a fresh **project-owned** Compose stack; it does not stop other Compose projects. The chain and relayer have no published ports. First launch downloads/builds the pinned tools and circuits; subsequent builds reuse Docker layers.
 
 ```sh
 make test           # fresh Docker stack; Noir, Forge, SDK/relayer, Playwright, licences
@@ -103,7 +103,7 @@ pnpm exec playwright install chromium
 make test-local
 ```
 
-Install Foundry 1.5.1 for the native path. macOS sandboxed agents may need access to Noir's cache lock and Foundry's system proxy APIs. The Docker workflow avoids host toolchain setup.
+Install Foundry 1.5.1 for the native path. macOS build commands run the official native Linux bb CLI in a disposable Docker container through scripts/bb-docker.sh. macOS sandboxed agents may need access to Noir's cache lock and Foundry's system proxy APIs. The Docker workflow avoids host toolchain setup.
 
 `make test` performs the real M0 Solidity-verification check, G1 parity, all nine Noir circuit cases, Forge unit/fuzz/invariant tests with real shield/transfer/unshield proofs, SDK crypto tests, the full Anvil/relayer scenario (including two automatic merges), type checking, headless guided UI steps, and the strict licence gate. The scenario invariant suite randomizes valid/replayed/out-of-order scenario operations and freeze over 32 × 16 calls per invariant; it is not an exhaustive proof of protocol correctness. Lighthouse accessibility evidence is in [tests/accessibility.json](tests/accessibility.json).
 
@@ -111,7 +111,7 @@ For the external Lighthouse audit (not an application dependency), run Lighthous
 
 ## Measurements
 
-On the development Apple Silicon host, the 30,226-gate circuit produces a **16,224-byte ZK Keccak UltraHonk proof**. Warm Node proof generation plus local verification measured 2.98–5.05 seconds with two WASM threads. Observed browser proving stages were about 1.8–3.0 seconds with up to four threads; full UI confirmation took about 6.8–8.2 seconds, including relay simulation and receipt polling. Cold WASM/CRS fetches and hardware affect these times.
+On the development Apple Silicon host, the 29,040-gate circuit produces a **8,640-byte ZK Keccak UltraHonk proof**. Pinned stack: Noir/nargo/noir_js 1.0.0-beta.18 and bb/bb.js 2.1.11. Warm Node proof generation plus local verification measured 3.27–3.61 seconds with two WASM threads. Observed browser proving stages were about 1.8–3.0 seconds with up to four threads; full UI confirmation took about 6.8–8.2 seconds, including relay simulation and receipt polling. Cold WASM/CRS fetches and hardware affect these times.
 
 | Operation | Gas (measured Anvil receipt, representative) |
 |---|---:|
@@ -119,7 +119,7 @@ On the development Apple Silicon host, the 30,226-gate circuit produces a **16,2
 | Transfer 400 dUSD | 4,932,317 |
 | Unshield 150 dUSD | 4,957,268 |
 
-Exact latest Node scenario samples are generated in [tests/metrics.json](tests/metrics.json). Ciphertext/proof calldata varies, so gas is approximate; token approval is a separate shield transaction and excluded from transact gas. Generated verifier runtime is 24,040 bytes at Solidity 0.8.27, optimiser runs 1, without via IR; standard EVM contract-size limits remain enabled.
+Exact latest Node scenario samples are generated in [tests/metrics.json](tests/metrics.json). Ciphertext/proof calldata varies, so gas is approximate; token approval is a separate shield transaction and excluded from transact gas. Generated verifier runtime is 23,724 bytes at Solidity 0.8.27, optimiser runs 1, without via IR; standard EVM contract-size limits remain enabled.
 
 ## Licences and Phase 3
 

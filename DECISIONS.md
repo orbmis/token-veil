@@ -142,3 +142,9 @@ Complete manual browser scenario passed on the fresh 2.1.11 contracts/relayer. R
 ### M6 revalidation passed
 
 Fresh headless Playwright passed all seven guided steps plus privacy assertions, auditor CSV, issuer mint/Add, reset, theme and tablet checks in 28.8s, with zero page/console errors. Current relay payload assertion is 8,640 bytes. Lighthouse accessibility remains **100** after the toolchain/browser-bundle update. Proceed to M7 only after this gate.
+
+## M7 resumed after ordered revalidation
+
+- Current strict licence inventory covers 202 locked npm packages, all allowed; root/SDK ZK pins are 2.1.11 / beta.18. Earlier 191-package counts and 0.87.0 proof/gas figures are historical.
+- Build native Linux arm64/amd64 containers and run the matching official bb CLI. No QEMU/CPU-emulation dependency remains in the final Dockerfile.
+- Optional ignored `.demo.local.mk` selects the isolated local engine for this checkout, without changing the user's active Docker context. It is excluded from clean clones/build contexts. Make's standard default remains `docker`.

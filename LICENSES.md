@@ -6,11 +6,11 @@ Every npm package in the pnpm lockfile, including optional platform packages and
 
 | Dependency | Version | Licence | Workspace(s) |
 |---|---|---|---|
-| @aztec/bb.js | 0.87.0 | MIT | shielded-dusd, @shielded/sdk |
+| @aztec/bb.js | 2.1.11 | MIT | shielded-dusd, @shielded/sdk |
 | @noble/ciphers | 1.3.0 | MIT | @shielded/sdk |
 | @noble/curves | 1.9.7 | MIT | @shielded/sdk |
 | @noble/hashes | 1.8.0 | MIT | @shielded/sdk |
-| @noir-lang/noir_js | 1.0.0-beta.9 | (MIT OR Apache-2.0) | shielded-dusd, @shielded/sdk |
+| @noir-lang/noir_js | 1.0.0-beta.18 | (MIT OR Apache-2.0) | shielded-dusd, @shielded/sdk |
 | @openzeppelin/contracts | 5.4.0 | MIT | shielded-dusd |
 | @playwright/test | 1.56.1 | Apache-2.0 | shielded-dusd |
 | @radix-ui/react-slot | 1.2.4 | MIT | @shielded/app |
@@ -42,7 +42,7 @@ Every npm package in the pnpm lockfile, including optional platform packages and
 | Dependency | Revision | Licence | Location |
 |---|---|---|---|
 | Poseidon2 Yul / Soham Zemse | 30c69861b6bf2cb1a93583e05a4713c275f1bc28 | MIT | contracts/src/LibPoseidon2Yul.sol; notice in contracts/vendor/POSEIDON2-LICENSE |
-| Generated Barretenberg Solidity verifier | bb 0.87.0 | Apache-2.0 | contracts/src/*Verifier.sol (SPDX retained) |
+| Generated Barretenberg Solidity verifier | bb 2.1.11 | Apache-2.0 | contracts/src/*Verifier.sol (SPDX retained) |
 | Adapted shadcn/ui Button pattern | local adaptation | MIT | app/src/components/ui/button.tsx |
 
 No Rust project dependencies, Circom, snarkjs, or excluded contract stacks are used. Inter/OFL was removed; system fonts are selected without redistributing font files. Toolchain binaries, system browsers, Docker base operating systems, and the external Lighthouse audit installation are execution tools, not shipped application libraries.

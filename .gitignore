@@ -15,3 +15,5 @@ tests/artifacts/
 
 packages/sdk/browser-bb/
 app/public/*.gz
+.demo.local.mk
+.docker-local/

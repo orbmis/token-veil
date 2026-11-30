@@ -1,15 +1,24 @@
 SHELL := /bin/bash
+-include .demo.local.mk
+DOCKER ?= docker
+export APP_PORT
+ifneq ($(DOCKER_HOST),)
+export DOCKER_HOST
+endif
+ifneq ($(DOCKER_CONFIG),)
+export DOCKER_CONFIG
+endif
 .PHONY: demo up test test-local reset build-circuits licences stop
 up:
-	docker compose down --volumes --remove-orphans
-	docker compose up --build -d anvil deployer relayer app
+	$(DOCKER) compose down --volumes --remove-orphans
+	$(DOCKER) compose up --build -d anvil deployer relayer app
 	@bash scripts/wait-demo.sh
 
 demo: up
 	@bash scripts/wait-demo.sh --open
 
 test: up
-	docker compose --profile test run --build --rm tests
+	$(DOCKER) compose --profile test run --build --rm tests
 
 test-local:
 	bash scripts/test-all.sh
@@ -25,4 +34,4 @@ licences:
 	node scripts/licences.mjs
 
 stop:
-	docker compose down --volumes --remove-orphans
+	$(DOCKER) compose down --volumes --remove-orphans
