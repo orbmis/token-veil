@@ -1,9 +1,12 @@
 {
   "chainId": 31337,
-  "token": "0xa51c1fc2f0d1a1b8494ed1fe312d7c3a78ed91c0",
-  "eligibility": "0x0dcd1bf9a1b36ce34237eeafef220932846bcd82",
-  "verifier": "0x9a676e781a523b5d0c0e43731313a708cb607508",
-  "pool": "0x0b306bf915c4d645ff596e518faf3f9669b97016",
+  "token": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+  "eligibility": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+  "verifier": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+  "pool": "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9",
+  "libraries": {
+    "src/TransactVerifier.sol:ZKTranscriptLib": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0"
+  },
   "personas": [
     {
       "name": "Issuer",
@@ -36,8 +39,8 @@
       "pk": "6744612690317440661961663474246027294897260659462791147229633876369532275225"
     }
   ],
-  "snapshot": "0x1",
-  "deployedAt": "2026-11-30T12:59:52.013Z",
+  "snapshot": "0x0",
+  "deployedAt": "2026-11-30T14:04:28.108Z",
   "abis": {
     "token": [
       {

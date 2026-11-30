@@ -126,3 +126,7 @@ All 24 pinned vectors remain bit-for-bit identical with Noir beta.18, bb.js 2.1.
 ### M2 revalidation passed
 
 All 9 circuit tests passed under Noir beta.18. This compiler requires shift operands to share a width; use u32 shift counts rather than beta.9's required u8 counts. No constraint was removed. Current ACIR opcode count is 1,504; pinned bb API reports **29,040 gates**, padded subgroup 32,768 (`scripts/circuit-info.mjs`). Native bb's optional JSON circuit-info path shells out to jq, so the API counter is used for this measurement.
+
+### M3 revalidation passed
+
+All 13 Forge tests passed: real shield/transfer/unshield, 64-run fuzz cases, two 512-call invariants, frozen/stale roots, replay, ineligible withdrawals and rebinding both external data and its public hash. Real join-split proofs are **8,640 bytes** (270 fields), warm Node proving + local verification 3.27–3.61s. Generated verifier runtime is **23,724 bytes**; pool 16,379 bytes, under standard EIP-170 limits. New verifier uses generated `ZKTranscriptLib`: deploy libraries from compiler link references and link bytecode by declared offsets; do not edit generated Solidity. Fresh standard-limit Anvil deployment succeeded with linked library metadata recorded publicly. Proceed to M4 only after this gate.
